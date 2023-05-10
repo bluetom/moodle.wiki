@@ -9,7 +9,7 @@ This pull request is the first part of a 3-step plan to make the moodle activity
 # Description
 This PR adds a simple form of grading to the choice module. 
 
-In the choice instance settings you find the option group "Grade" with the option "Maximum grade (points)", default value "0". If you enter a positive integer value here (client-side rule "positiveint" is applied here) some additional fields will be revealed: "Grade pass (points)" (positiveint, optional), "Grade category" (optional) and a field "Fraction (percent)" for every answer option. The sum of all "Fraction"-values has to be 100, this is controlled by the server side form validation and indicated by an error message if not so. As soon as the instance settings with valid grading values are saved successfully a grade item is created.
+In the choice instance settings you find the option group "Grade" with the option "Maximum grade (points)", default value "0". If you enter a positive integer value here (client-side rule "positiveint" is applied here) some additional fields will be revealed: "Grade pass (points)" (positiveint, optional), "Grade category" (optional) and a field "Fraction (percent)" for every answer option. The sum of all "Fraction"-values has to be 100, this is controlled by the server side form validation and indicated by an error message if not so. As soon as the instance settings with valid grading values are saved successfully a grade item is created (funtion grade_item_update in lib.php).
 
 If the "Maximum grade"-value in the choice-instance setting is changed to "0" or nothing the grade item will be deleted (during the next cronjob probably).
 
