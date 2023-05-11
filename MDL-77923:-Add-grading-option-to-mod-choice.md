@@ -21,11 +21,13 @@ With a valid value in "Grademax" a field "Share (percent)" for every answer opti
 
 As soon as the instance settings with valid grading values are saved successfully a grade item is created (function choice_grade_item_update in lib.php).
 
+![Choice grade item](http://www.tom4you.com/images/ChoiceGradeItem.png)
+
 ## Disabling the grading feature
 
-If the "Maximum grade"-value in the choice-instance setting is changed to "0" or nothing the grade item will be deleted (during the next cronjob probably).
+If the "Maximum grade"-value in the choice-instance setting is changed to "0" or <nothing> the grade item will be deleted (during the next cronjob probably).
 
-## Grades are written
+## How grades are written
 
 If the grading feature is enbabled the function "choice_grade_item_update" in lib.php is used to save gradings of a user for this instance. This is done when a user submits his answers (function choice_user_submit_response in lib.php). The percent-values of the chosen answers are summed up and transformed to a point value according to the "Maximum grade"-value. This value is inserted into the grade item by the choice_grade_item_update function.
 
