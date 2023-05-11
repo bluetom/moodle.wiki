@@ -34,3 +34,14 @@ If the grading feature is enbabled the function "choice_grade_item_update" in li
 Grading by scales is not supported by this Pull Request.
 
 # Testing instructions
+
+There is already a basic behat test for the grading feature: "grade_choice.feature". It tests 
+- if a grade item is created when adding a new choice instance with a grade max value > 0
+- a students's response leads to a grading (visible in the gradebook)
+- changing of the grade max value to 0 leads to a deleted grade item
+
+Other things that need to be testing:
+- If grade max is a valid value > 0 the sums of the Share options of the answers have to be 100. Otherwise an error message should be displayed.
+- Is the computing of a user's grade correct
+- Leads a change of the activity name in the course page correctly to a change of the grade item name
+- Are the grading settings of an activity duplicated correctly when duplicating a choice instance
