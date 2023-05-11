@@ -15,7 +15,7 @@ In the choice instance settings you find the option group "Grade" with the optio
 
 ![Optiongroup Grade](http://www.tom4you.com/images/OptiongroupGrade.png)
 
-With a valid value in "Grademax" a field "Share (percent)" for every answer option is created. The sum of all its values has to be 100, this is controlled by the server side form validation and indicated by an error message if it is not correct. 
+With a valid value in the maximum grade field an additional field "Share (percent)" for every answer option is created. The sum of all its values has to be 100, this is controlled by the server side form validation and indicated by an error message if it is not correct. 
 
 ![Share option for every answer](http://www.tom4you.com/images/Share_options.png)
 
@@ -25,23 +25,27 @@ As soon as the instance settings with valid grading values are saved successfull
 
 ## Disabling the grading feature
 
-If the "Maximum grade"-value in the choice-instance setting is changed to "0" or <nothing> the grade item will be deleted (during the next cronjob probably).
+If the maximum grade value in the choice-instance setting is changed to "0" or <nothing> the grade item will be deleted (during the next cronjob probably).
 
-## How grades are written
+## How ratings are written
 
-If the grading feature is enbabled the function "choice_grade_item_update" in lib.php is used to save gradings of a user for this instance. This is done when a user submits his answers (function choice_user_submit_response in lib.php). The percent-values of the chosen answers are summed up and transformed to a point value according to the "Maximum grade"-value. This value is inserted into the grade item by the choice_grade_item_update function.
+If the grading feature is enbabled the function "choice_grade_item_update" in lib.php is used to save the rating of a user for this instance. This is done when a user submits his answers (function choice_user_submit_response in lib.php). The percent values of the chosen answers are summed up and transformed to a point value according to the maximum grade value. This value is inserted into the grade item by the choice_grade_item_update function.
 
-Grading by scales is not supported by this Pull Request.
+Grading by scales is not supported by this pull request.
+
+If you use the option "Allow more than one choice to be selected" you should insert negative values in "wrong" answer options. Otherwise checking all answers would sum up to the full score.
 
 # Testing instructions
 
-There is already a basic behat test for the grading feature: "grade_choice.feature". It tests 
-- if a grade item is created when adding a new choice instance with a grade max value > 0
-- a students's response leads to a grading (visible in the gradebook)
-- changing of the grade max value to 0 leads to a deleted grade item
+There is already a basic behat test for the grading feature: "grade_choice.feature".
+It includes 
+- Adding choice activity with grading and checking if the grade item has been created
+- Completing the activity as a student and checking the student's grade value as a teacher in the gradebook
+- Changing the grade maximum value to 0 when updating an instance and checking if grade item has been removed
 
-Other things that need to be testing:
-- If grade max is a valid value > 0 the sums of the Share options of the answers have to be 100. Otherwise an error message should be displayed.
-- Is the computing of a user's grade correct
-- Leads a change of the activity name in the course page correctly to a change of the grade item name
-- Are the grading settings of an activity duplicated correctly when duplicating a choice instance
+Other things to be tested:
+- If grade max is a numeric value > 0 the sums of the Share options of the used answers options have to be 100. Otherwise an error message should be displayed.
+- Only float numbers in the share options fields and integer numbers in the grade maximum field are allowed. Wrong values lead to an error message.
+- Is the computing of a user's grade correct?
+- Leads a change of the activity name in the course page to a change of the grade item name accordingly?
+- Are the grading settings copied correctly if a choice activity is duplicated or imported?
